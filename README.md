@@ -1,52 +1,54 @@
-# Mobile App - Accidentologie Vehicule (Expo / React Native)
+# IoT Safety Vehicle Sentinel - Mobile Application
 
-Je suis etudiant en SITD a la FST de Settat, et cette application mobile est l'interface de monitoring en temps reel de mon projet IoT de detection d'accident de vehicule.
+A production-minded academic mobile client designed to receive real-time vehicle crash alerts from the cloud, display impact severity, and provide immediate emergency contact actions.
 
-L'app se connecte a Firebase Realtime Database pour afficher:
-- l'etat courant du vehicule via `currentStatus/latest`
-- l'historique des incidents via `events`
-- les vues de supervision, monitoring capteurs, incidents et urgence
+This app is developed by **Yasser Sidane** (SITD student, FST Settat) as part of the **IoT Safety Vehicle Sentinel** digital transformation project supervised by **Professor Karim Tahiry**.
 
-## Stack technique
+## Mobile Ecosystem
 
-- React Native avec Expo Go
-- TypeScript (strict)
-- Expo Router (navigation tabs + stack)
-- Zustand (store global)
-- Firebase Realtime Database
-- Expo Location / Linking / Clipboard
+The mobile application is the operational interface of the sentinel platform:
 
-## Lancer le projet
+- Continuously listens to cloud-side IoT accident events.
+- Displays crash context and severity to support fast decision-making.
+- Exposes emergency-ready actions (direct call/linking flows).
+- Targets rapid field usage through Expo Go for fast iteration and testing.
 
-1. Installer les dependances:
+## Technical Stack (React Native/Expo)
+
+Core technologies used in this mobile build:
+
+- React Native (cross-platform mobile UI)
+- Expo (runtime, tooling, developer workflow)
+- TypeScript (typed application logic)
+- Expo Router (navigation architecture)
+- Firebase JavaScript SDK (Realtime Database client integration)
+
+Recommended local workflow:
 
 ```bash
 npm install
-```
-
-2. Creer le fichier d'environnement:
-
-```bash
 cp .env.example .env
-```
-
-3. Renseigner les variables Firebase dans `.env` (meme projet que le dashboard web).
-
-4. Demarrer Expo:
-
-```bash
 npx expo start
 ```
 
-5. Ouvrir Expo Go sur le telephone et scanner le QR code affiche dans le terminal.
-
-Si le QR ne se connecte pas sur iPhone/reseau campus:
+If your local network blocks LAN discovery:
 
 ```bash
 npm run start:tunnel
 ```
 
-## Variables d'environnement attendues
+## Real-time Firebase Integration
+
+The application is connected to **Firebase Realtime Database** and is designed for low-latency event consumption.
+
+Typical flow:
+
+1. IoT backend publishes accident telemetry to Firebase.
+2. Mobile client subscribes to live paths.
+3. UI updates immediately with latest severity/incident state.
+4. User can trigger emergency contact actions from the alert screen.
+
+Expected environment variables:
 
 ```env
 EXPO_PUBLIC_FIREBASE_API_KEY=YOUR_API_KEY
@@ -59,28 +61,12 @@ EXPO_PUBLIC_FIREBASE_APP_ID=1:1234567890:web:abcdef123456
 EXPO_PUBLIC_EMERGENCY_CONTACT_NUMBER=112
 ```
 
-## Structure principale
+## Academic Credits (FST Settat)
 
-```txt
-app/
-src/components/
-src/config/
-src/features/
-src/hooks/
-src/lib/
-src/services/
-src/store/
-src/theme/
-src/types/
-src/utils/
-```
+- **Student:** Yasser Sidane
+- **Program:** SITD
+- **Institution:** Faculte des Sciences et Techniques de Settat (FST Settat)
+- **Project:** IoT Safety Vehicle Sentinel
+- **Supervisor:** Professor Karim Tahiry
 
-## Verification rapide avant push
-
-```bash
-npm run typecheck
-npx expo install --check
-npx expo-doctor
-```
-
-Note: ne jamais push le fichier `.env` (seulement `.env.example`).
+This repository represents the mobile implementation deliverable of the academic project.
